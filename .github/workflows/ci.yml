@@ -1,0 +1,139 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:18.7
+        env:
+          POSTGRES_USER: chaos
+          POSTGRES_PASSWORD: chaos
+          POSTGRES_DB: chaosdb
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd="pg_isready -U chaos -d chaosdb"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=10
+
+    env:
+      PGHOST: 127.0.0.1
+      PGPORT: 5432
+      PGUSER: chaos
+      PGDATABASE: chaosdb
+      PGPASSWORD: chaos
+
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          python3 -m pip install -r requirements.txt
+
+      - name: Compile every Python file
+        run: |
+          find . -name '*.py' -not -path './.git/*' -not -path './.venv/*' -print0 \
+            | xargs -0 python3 -m py_compile
+
+      - name: Validate every YAML file
+        run: |
+          python3 -m pip install pyyaml
+          python3 -c "
+          import glob, sys, yaml
+          bad = []
+          # The ** glob skips hidden directories, so .github needs its
+          # own pattern — otherwise the workflow files themselves are
+          # never validated.
+          patterns = ['**/*.yml', '**/*.yaml',
+                      '.github/**/*.yml', '.github/**/*.yaml']
+          paths = sorted({p for pat in patterns
+                          for p in glob.glob(pat, recursive=True)})
+          for path in paths:
+              if '.git/' in path or '.venv/' in path:
+                  continue
+              try:
+                  with open(path) as f:
+                      yaml.safe_load(f)
+              except yaml.YAMLError as exc:
+                  bad.append((path, exc))
+          if bad:
+              for path, exc in bad:
+                  print(f'{path}: {exc}')
+              sys.exit(1)
+          print(f'All {len(paths)} YAML files are valid.')
+          "
+
+      - name: Syntax-check every shell script
+        run: |
+          find . -name '*.sh' -not -path './.git/*' -print0 \
+            | xargs -0 -n1 bash -n
+
+      - name: Install the PostgreSQL client
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq postgresql-client
+
+      - name: Load the seed database
+        run: |
+          psql -v ON_ERROR_STOP=1 -f data/schema.sql
+          psql -v ON_ERROR_STOP=1 -f data/seed.sql
+          bash tools/check-db.sh
+
+      - name: Run the seed-fact tests
+        run: |
+          python3 -m pytest tests/ -v
+
+      - name: Run every lab SQL file against real PostgreSQL
+        run: |
+          # Runs in lab order on the seeded database. fix.sql cleans
+          # the seed (that is its job), so it runs after the queries
+          # and the audit that read the messy seed.
+          for f in \
+            labs/01-first-queries/queries.sql \
+            labs/02-joins/queries.sql \
+            labs/02-joins/orphans.sql \
+            labs/03-aggregates/queries.sql \
+            labs/04-data-quality-chaos/audit.sql; do
+            echo "--- $f"
+            psql -v ON_ERROR_STOP=1 -f "$f" > /dev/null
+          done
+
+      - name: Back up and restore the seeded database
+        run: |
+          bash labs/06-backups-users-and-safety/backup.sh
+          DUMP=$(ls -t backups/*.dump | head -1)
+          bash labs/06-backups-users-and-safety/restore.sh "$DUMP"
+
+      - name: Create the lab roles, clean the data, measure the slow query
+        run: |
+          psql -v ON_ERROR_STOP=1 -f labs/06-backups-users-and-safety/roles.sql
+          psql -v ON_ERROR_STOP=1 -f labs/04-data-quality-chaos/fix.sql
+          psql -v ON_ERROR_STOP=1 -f labs/04-data-quality-chaos/verify.sql
+          psql -v ON_ERROR_STOP=1 -f labs/05-indexes-and-performance/slow-query.sql
+          bash labs/05-indexes-and-performance/measure.sh
+
+      - name: Break the database and prove the capstone checker catches it
+        run: |
+          # Fresh seed, then break it. verify.sh MUST fail on the
+          # broken database — a checker that passes on a broken
+          # database is worse than no checker.
+          psql -v ON_ERROR_STOP=1 -f data/reset.sql
+          psql -v ON_ERROR_STOP=1 -f labs/capstone/break-it.sql
+          if bash labs/capstone/verify.sh; then
+            echo "verify.sh passed on a broken database — it should have failed."
+            exit 1
+          fi
+          echo "verify.sh correctly failed on the broken database."

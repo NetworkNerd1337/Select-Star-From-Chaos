@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Editors and OS
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.idea/
+.vscode/
+
+# Postgres / Docker
+pgdata/
+*.dump
+backups/
+*.sql.gz
+.env
+
+# Local lab scratch (your own notes, exports, query drafts)
+scratch/

@@ -1,0 +1,38 @@
+# docker-compose.yml — the reference database.
+#
+# One container, one database, the whole series:
+#   docker compose up -d
+#
+# Postgres 18.7 (official image, pinned). The database is
+# chaosdb, the user is chaos, the password is chaos — these are
+# LOCAL LAB CREDENTIALS for a database on your own laptop. Never
+# reuse them anywhere real, and never expose port 5432 beyond
+# your own machine (the port mapping below binds localhost only).
+#
+# Data lives in the named volume pgdata, so the database survives
+# `docker compose down` and restarts. To start completely over:
+#   docker compose down -v
+#   docker compose up -d
+# then load the schema and seed (Lab 00 walks through it).
+
+services:
+  postgres:
+    image: postgres:18.7
+    container_name: chaos-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: chaos
+      POSTGRES_PASSWORD: chaos
+      POSTGRES_DB: chaosdb
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U chaos -d chaosdb"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  pgdata:

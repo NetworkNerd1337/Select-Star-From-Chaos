@@ -1,0 +1,26 @@
+-- benchmark.pgbench — Lab 05 load test.
+--
+-- A pgbench custom script: look up all items for one random
+-- order, the way the order-detail page of a shop would.
+-- Run it with and without the index from Lab 05 and compare
+-- the transactions per second:
+--
+--   pgbench -h localhost -U chaos -d chaosdb \
+--     -c 4 -j 2 -T 20 -f benchmark.pgbench --no-vacuum
+--
+-- -c 4 means four concurrent clients, -T 20 means run for 20
+-- seconds. --no-vacuum skips pgbench's own setup because the
+-- database already exists and is full of real data.
+--
+-- \set picks a random order_id between 1 and 100000 on every
+-- transaction, so the cache cannot hide the cost: each lookup
+-- has to find a different order's rows. (pgbench's \setrandom
+-- form is rejected by the pgbench shipped with Ubuntu 24.04's
+-- postgresql-16 package — verified locally — so this file uses
+-- \set with pgbench's random() expression instead, which works
+-- on every pgbench.)
+
+\set oid random(1, 100000)
+SELECT order_id, product_id, quantity, unit_price
+FROM order_items
+WHERE order_id = :oid;
