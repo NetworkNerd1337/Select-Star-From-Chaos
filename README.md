@@ -3,9 +3,10 @@
 A learning lab for teaching databases and SQL — by breaking a
 database on purpose, and fixing it.
 
-> **SELECT \* FROM Chaos** is the seventh series in the lab
-> collection, and the first one about data instead of
-> infrastructure. You learn SQL the way you learn anything
+> **SELECT \* FROM Chaos** is part of the Breaking Prod lab
+> collection — the series about data instead of
+> infrastructure. Each series stands alone, so pick any one,
+> in any order. You learn SQL the way you learn anything
 > that matters: against a real database, with real mess in it,
 > where the wrong query has consequences you can see.
 
@@ -86,15 +87,7 @@ reading path) is at
 
 ## The series
 
-This is one of a series of hands-on labs:
-
-- [Breaking Prod](https://github.com/NetworkNerd1337/Breaking-Prod) — network automation, Python, DevOps
-- [Deploy on Friday](https://github.com/NetworkNerd1337/Deploy-on-Friday) — CI/CD
-- [State of Confusion](https://github.com/NetworkNerd1337/State-of-Confusion) — Terraform
-- [Hallucination Station](https://github.com/NetworkNerd1337/Hallucination-Station) — LLM apps
-- [Assume Breach](https://github.com/NetworkNerd1337/Assume-Breach) — blue-team detection
-- [CrashLoopBackOff](https://github.com/NetworkNerd1337/CrashLoopBackOff) — Kubernetes
-- **SELECT \* FROM Chaos** — databases and SQL (this repo)
+This is one of a series of hands-on labs — see the full list in [Breaking Prod](https://github.com/NetworkNerd1337/Breaking-Prod).
 
 ## Contributing
 
