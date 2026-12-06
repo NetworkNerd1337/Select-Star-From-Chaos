@@ -1,4 +1,4 @@
--- seed.sql — Fern & Fable Books: the seed data.
+-- seed.sql, Fern & Fable Books: the seed data.
 --
 -- One fictional online bookstore, deliberately messy. The mess is
 -- the point: later labs find it, measure it, and clean it up.
@@ -11,7 +11,7 @@
 --   * One customer with a NULL email; one with a NULL phone;
 --     phone numbers in three different formats.
 --   * Two orphaned orders (customer_id 999901 and 999902) with no
---     matching customer — possible because orders has no FK.
+--     matching customer, possible because orders has no FK.
 --   * One product never priced (NULL price) and one product with
 --     negative stock (-3).
 --   * Four bad reviews: a rating of 0, a rating of 6, a NULL
@@ -110,7 +110,7 @@ INSERT INTO products (title, author, category, price, stock, isbn) VALUES
 -- Orders: 100,000 generated rows over 2025-01-01 .. 2026-11-30,
 -- plus 2 hand-written orphans (customer_id 999901 / 999902).
 -- Totals start at 0 and are recomputed from order_items below,
--- so the stored total is always the true sum — except for the
+-- so the stored total is always the true sum, except for the
 -- three orders Lab 04 finds, which are wrong by exactly 1000.
 -- ------------------------------------------------------------------
 INSERT INTO orders (customer_id, order_date, status, total)
@@ -130,7 +130,7 @@ INSERT INTO orders (customer_id, order_date, status, total) VALUES
 
 -- ------------------------------------------------------------------
 -- Order items: 1-4 per order, product and quantity derived from
--- the order_id by arithmetic — deliberately deterministic, not
+-- the order_id by arithmetic, deliberately deterministic, not
 -- random(). (An earlier draft picked the product with random()
 -- inside a LATERAL subquery; Postgres pulled that subquery up
 -- out of the lateral join, so it was evaluated once instead of
@@ -201,7 +201,7 @@ INSERT INTO reviews (product_id, customer_id, rating, review_text, created_at) V
 --   products    40
 --   orders      100,002 (100,000 generated + 2 orphans)
 --   order_items ~250,000 (1-4 per order; exact count is deterministic
---              — capture it from your run and put it
+--              capture it from your run and put it
 --              in tools/check-db.sh and the tests)
 --   reviews     404  (400 generated + 4 hand-written)
 -- ------------------------------------------------------------------

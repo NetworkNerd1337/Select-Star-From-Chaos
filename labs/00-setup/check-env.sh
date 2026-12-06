@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# check-env.sh — prove your laptop is ready for the labs.
+# check-env.sh, prove your laptop is ready for the labs.
 #
 # Usage: bash labs/00-setup/check-env.sh
 # Prints PASS/FAIL for exactly 10 checks and exits non-zero if

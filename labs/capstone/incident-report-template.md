@@ -1,4 +1,4 @@
-# Incident Report — Capstone
+# Incident Report: Capstone
 
 Fill this in when the incident is fixed. A report written
 from memory a week later is fiction; write it while the
@@ -26,12 +26,12 @@ is not.)
 
 ## Timeline
 
-(Times are approximate — the point is the order, not the clock.)
+(Times are approximate, the point is the order, not the clock.)
 
-- ____:__ — ______________________________________________
-- ____:__ — ______________________________________________
-- ____:__ — ______________________________________________
-- ____:__ — All 10 checks in `verify.sh` pass.
+- ____:__: ______________________________________________
+- ____:__: ______________________________________________
+- ____:__: ______________________________________________
+- ____:__: All 10 checks in `verify.sh` pass.
 
 ## Root cause
 

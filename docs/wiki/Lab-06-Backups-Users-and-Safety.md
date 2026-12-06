@@ -1,4 +1,4 @@
-# Lab 06 — Backups, Users, and Safety
+# Lab 06: Backups, Users, and Safety
 
 The day something gets deleted. Take the backup first,
 break it on purpose, and bring it back. About 60 minutes.
@@ -10,10 +10,10 @@ break it on purpose, and bring it back. About 60 minutes.
    (about 3 MB). It holds the schema and the data,
    including any constraints Lab 04 added.
 2. **Write down what "whole" looks like.** 404 reviews,
-   100,002 orders — or 402, if you did Lab 04. The restore
+   100,002 orders, or 402, if you did Lab 04. The restore
    is only proven if the numbers after match the numbers
    before, and "before" is a number you recorded.
-3. **The accident.** `DROP TABLE reviews;` — really. Then
+3. **The accident.** `DROP TABLE reviews;`: really. Then
    prove it is gone: `relation "reviews" does not exist`.
    There is no undo. There is no recycle bin. There is
    only the backup from step 1.
@@ -22,13 +22,13 @@ break it on purpose, and bring it back. About 60 minutes.
    loads the dump, and runs `check-db.sh`. The counts must
    match step 2 exactly.
 5. **Least privilege.** `psql -f labs/06-backups-users-and-safety/roles.sql`
-   creates two login roles: `shop_read` (SELECT only — the
+   creates two login roles: `shop_read` (SELECT only (the
    reporting user) and `shop_write` (SELECT, INSERT, UPDATE,
-   DELETE — the application user, deliberately no DROP or
+   DELETE) the application user, deliberately no DROP or
    ALTER). Test them: `shop_read`'s DELETE fails with
    `permission denied`; `shop_write`'s DROP fails with
    `must be owner`.
-6. **Transactions.** `BEGIN; UPDATE ...; ROLLBACK;` — the
+6. **Transactions.** `BEGIN; UPDATE ...; ROLLBACK;`: the
    only undo in SQL, and it only works inside a transaction
    you started. Compare with step 3.
 
@@ -39,7 +39,7 @@ break it on purpose, and bring it back. About 60 minutes.
   commentary.
 - **The dump does not contain roles.** Users live in the
   system catalogs, not in a database dump. After a
-  full-server loss you recreate them from `roles.sql` — keep
+  full-server loss you recreate them from `roles.sql`, keep
   that file with the backup.
 - **Least privilege is a real control.** The reporting user
   cannot delete data, no matter what query it runs. The

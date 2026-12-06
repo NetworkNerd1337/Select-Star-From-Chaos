@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
-# restore.sh — Lab 06: restore chaosdb from a backup file.
+# restore.sh, Lab 06: restore chaosdb from a backup file.
 #
 # Usage: bash labs/06-backups-users-and-safety/restore.sh <dump-file>
 #   e.g. bash labs/06-backups-users-and-safety/restore.sh backups/chaosdb-20261203-143022.dump
 #
 # Drops the chaosdb database, recreates it empty, and loads
 # the dump with pg_restore. The drop and create connect to the
-# maintenance database (postgres), not to chaosdb — you cannot
+# maintenance database (postgres), not to chaosdb, you cannot
 # drop a database you are connected to.
 #
 # WARNING: this deletes the live database and replaces it with

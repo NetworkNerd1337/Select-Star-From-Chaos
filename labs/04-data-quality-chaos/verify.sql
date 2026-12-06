@@ -1,9 +1,9 @@
--- verify.sql — Lab 04: prove the cleanup worked.
+-- verify.sql, Lab 04: prove the cleanup worked.
 --
 -- Run it:  psql -f labs/04-data-quality-chaos/verify.sql
 -- Run audit.sql first, then fix.sql, then this file. Every
 -- check must say PASS. If any says FAIL, the cleanup is
--- incomplete — restore with bash tools/reset-db.sh and
+-- incomplete, restore with bash tools/reset-db.sh and
 -- re-run fix.sql.
 
 SELECT 'duplicate_email_pairs' AS check_name,

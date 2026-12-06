@@ -1,9 +1,9 @@
--- fix.sql — Lab 04: clean up the mess.
+-- fix.sql, Lab 04: clean up the mess.
 --
 -- Run it:  psql -f labs/04-data-quality-chaos/fix.sql
 -- Everything runs inside ONE transaction: if any statement
 -- fails, nothing is saved. Read the whole file before you run
--- it — every step has a comment saying what it does and why.
+-- it, every step has a comment saying what it does and why.
 --
 -- Run audit.sql FIRST and write the numbers down. Run
 -- verify.sql after this file. If verify.sql fails, the
@@ -11,7 +11,7 @@
 -- bash tools/reset-db.sh and try again.
 --
 -- The decisions baked into this fix (each one is discussed
--- in the lab README — none of them is the only possible
+-- in the lab README, none of them is the only possible
 -- answer):
 --   * Duplicates merge into the lowest customer_id; orders and
 --     reviews are re-pointed first, then the extra row is
@@ -26,7 +26,7 @@
 --     come from somewhere and the category median is the least
 --     arbitrary choice.
 --   * Negative stock becomes 0.
---   * The two out-of-range ratings are deleted — they are not
+--   * The two out-of-range ratings are deleted, they are not
 --     real reviews, they are input errors.
 --   * Phone numbers are normalized to digits only.
 --   * Then constraints are added so none of it can come back:
@@ -158,5 +158,5 @@ COMMIT;
 --   bad ratings: 2 -> 0
 --   unpriced products: 1 -> 0
 --   negative stock: 1 -> 0
---   NULL emails: still 1 (Priya Nair — legitimate, kept)
+--   NULL emails: still 1 (Priya Nair, legitimate, kept)
 --   guest reviews: still 1 (legitimate, kept)

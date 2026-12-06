@@ -1,4 +1,4 @@
--- benchmark.pgbench — Lab 05 load test.
+-- benchmark.pgbench, Lab 05 load test.
 --
 -- A pgbench custom script: look up all items for one random
 -- order, the way the order-detail page of a shop would.
@@ -16,7 +16,7 @@
 -- transaction, so the cache cannot hide the cost: each lookup
 -- has to find a different order's rows. (pgbench's \setrandom
 -- form is rejected by the pgbench shipped with Ubuntu 24.04's
--- postgresql-16 package — verified locally — so this file uses
+-- postgresql-16 package, verified locally, so this file uses
 -- \set with pgbench's random() expression instead, which works
 -- on every pgbench.)
 

@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# measure.sh — Lab 05: measure the index, don't guess it.
+# measure.sh, Lab 05: measure the index, don't guess it.
 #
 # Usage: bash labs/05-indexes-and-performance/measure.sh
 # Runs the pgbench load test from benchmark.pgbench WITHOUT
 # the index, creates the index, runs it again WITH the index,
-# then drops the index — and prints both throughputs so the
+# then drops the index, and prints both throughputs so the
 # difference is a number, not a feeling.
 #
 # pgbench ships with the PostgreSQL server package, not the
@@ -25,7 +25,7 @@ if command -v pgbench >/dev/null 2>&1; then
     PGBENCH=(pgbench -h "$PGHOST" -U "$PGUSER" -d "$PGDATABASE")
     SCRIPT="benchmark.pgbench"
 else
-    echo "pgbench is not on your laptop — running it inside the container."
+    echo "pgbench is not on your laptop, running it inside the container."
     docker cp benchmark.pgbench chaos-postgres:/tmp/benchmark.pgbench
     PGBENCH=(docker compose -f ../../docker-compose.yml exec -T postgres pgbench -h localhost -U "$PGUSER" -d "$PGDATABASE")
     SCRIPT="/tmp/benchmark.pgbench"

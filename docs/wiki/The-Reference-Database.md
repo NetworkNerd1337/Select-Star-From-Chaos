@@ -7,7 +7,7 @@ on this database, and every lab's numbers come from it.
 
 ## The schema
 
-Five tables. The relationships are the point — Lab 02 is
+Five tables. The relationships are the point. Lab 02 is
 built on them.
 
 ```mermaid
@@ -70,31 +70,31 @@ customer's opinion of one product.
 | `customers` | 60 | Names, emails, phones, cities |
 | `products` | 40 | Books: title, category, price, stock |
 | `orders` | 100,002 | One year of orders, 2025-01-01 to 2026-11-30 |
-| `order_items` | 250,005 | 1–4 items per order |
+| `order_items` | 250,005 | 1 to 4 items per order |
 | `reviews` | 404 | Ratings and short review text |
 
 Order statuses: paid 54,812 / shipped 40,679 / refunded
 4,350 / cancelled 161. Product categories: Fiction,
 Mystery, Fantasy, History, Biography, Science Fiction,
 Cookbooks. Average order $101.74; the largest order
-$1,161.96 — which is one of the wrong totals (see below).
+$1,161.96, which is one of the wrong totals (see below).
 
 ## The deliberate mess
 
 The seed data is messy on purpose. This is the "chaos" in
-the name, and Labs 02–04 exist to find it and clean it up.
+the name, and Labs 02 to 04 exist to find it and clean it up.
 
 | Mess | Where | How you find it |
 | --- | --- | --- |
-| Duplicate customers | Maya Chen, ids 1 and 2 — same email, different case | Lab 02 / Lab 04 |
-| Duplicate customers | Tom / Thomas Okafor, ids 3 and 4 — same email | Lab 02 / Lab 04 |
+| Duplicate customers | Maya Chen, ids 1 and 2, same email, different case | Lab 02 / Lab 04 |
+| Duplicate customers | Tom / Thomas Okafor, ids 3 and 4, same email | Lab 02 / Lab 04 |
 | Orphan orders | Orders 100001, 100002 → customers 999901, 999902, who do not exist | Lab 02 |
-| Wrong totals | Orders 1, 2, 3 — each exactly $1,000 too high | Lab 04 |
+| Wrong totals | Orders 1, 2, 3; each exactly $1,000 too high | Lab 04 |
 | Bad ratings | Review 401 (rating 0), review 402 (rating 6) | Lab 04 |
 | NULL price | Product 40, "The Unwritten Cookbook" | Lab 04 |
 | Negative stock | Product 39, "The Disappearing Spoon", stock −3 | Lab 04 |
-| NULL email | Priya Nair — legitimate, she never gave one | Lab 04 (do not "fix" this) |
-| Guest review | One review with NULL customer_id — legitimate | Lab 04 (do not "fix" this) |
+| NULL email | Priya Nair, legitimate, she never gave one | Lab 04 (do not "fix" this) |
+| Guest review | One review with NULL customer_id, legitimate | Lab 04 (do not "fix" this) |
 
 Two things are deliberately missing from the schema, and
 they are missing for a reason:
@@ -113,7 +113,7 @@ psql -h localhost -U chaos -d chaosdb
 ```
 
 User `chaos`, password `chaos`, database `chaosdb`. The
-container listens on localhost only (port 5432) — nothing
+container listens on localhost only (port 5432); nothing
 here is reachable from your network.
 
 ## What "healthy" looks like
@@ -137,4 +137,4 @@ That drops the five tables, reloads the schema and the
 seed, and runs `check-db.sh`. It does not touch the roles
 from Lab 06 (those live outside the database).
 
-**Next:** [Lab 00 — Setup](Lab-00-Setup)
+**Next:** [Lab 00: Setup](Lab-00-Setup)

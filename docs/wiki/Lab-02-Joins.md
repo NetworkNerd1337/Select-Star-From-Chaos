@@ -1,4 +1,4 @@
-# Lab 02 — Joins
+# Lab 02: Joins
 
 INNER and LEFT joins, foreign keys, and the orphaned rows
 the joins expose. About 60 minutes.
@@ -13,7 +13,7 @@ orphan hunt is in `labs/02-joins/orphans.sql`.
 ## What you learn
 
 - **INNER JOIN keeps only matches.** Joining orders to
-  customers with INNER JOIN returns 100,000 rows — two
+  customers with INNER JOIN returns 100,000 rows, two
   fewer than the table holds. The two missing rows are the
   story of this lab.
 - **LEFT JOIN keeps everything on the left.** The same join
@@ -28,10 +28,10 @@ orphan hunt is in `labs/02-joins/orphans.sql`.
   the constraint.
 - **Joins can multiply rows.** One order with 4 items
   becomes 4 rows. `COUNT(*)` after a join counts the
-  joined rows, not the orders — count the distinct key
+  joined rows, not the orders, count the distinct key
   instead.
 - **The name trap.** Grouping the top customers by name
-  says Umar Novak spent $3,378 — wrong. There are two Umar
+  says Umar Novak spent $3,378, wrong. There are two Umar
   Novaks (ids 31 and 43). Group by `customer_id` and the
   real top customer is Ravi Baker (id 22), $1,793. Names are
   not identifiers.
@@ -43,7 +43,7 @@ orphan hunt is in `labs/02-joins/orphans.sql`.
 | INNER JOIN orders → customers | 100,000 rows |
 | LEFT JOIN orders → customers | 100,002 rows |
 | Orphan orders | 2 (100001, 100002) |
-| Products never ordered | 1 (id 40 — the one with no price) |
+| Products never ordered | 1 (id 40; the one with no price) |
 | Customers who never ordered | 0 |
 | Top product by revenue | `The Midnight Pantry`, $528,907.50 |
 
@@ -60,4 +60,4 @@ The full lab README, with every query and its expected
 output, is in the repository at
 [`labs/02-joins/README.md`](https://github.com/NetworkNerd1337/Select-Star-From-Chaos/blob/main/labs/02-joins/README.md).
 
-**Next:** [Lab 03 — Aggregates](Lab-03-Aggregates)
+**Next:** [Lab 03: Aggregates](Lab-03-Aggregates)

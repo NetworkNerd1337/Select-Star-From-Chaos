@@ -1,11 +1,11 @@
-# Lab 00 — Setup
+# Lab 00: Setup
 
 Install Docker, start Postgres, and load the bookstore database
 that every lab in this series uses.
 
 > **Purpose:** one database, eight labs. Everything after this
 > lab assumes Postgres is running on your laptop with the Fern
-> & Fable Books data in it — so first, prove the toolchain
+> & Fable Books data in it, so first, prove the toolchain
 > works, and know the three commands that show it.
 
 | Time | Level | You need first |
@@ -16,18 +16,18 @@ that every lab in this series uses.
 
 One container, one database:
 
-- **Docker** — the runtime. Everything in this series runs in
+- **Docker**: the runtime. Everything in this series runs in
   containers on your laptop. No cloud account, no server.
-- **Postgres 18.7** — the database, from the official
+- **Postgres 18.7**: the database, from the official
   `postgres` image. The labs pin 18.7; `docker-compose.yml`
   says so, and the image tag is the version.
-- **chaosdb** — the database. One fictional online bookstore
+- **chaosdb**: the database. One fictional online bookstore
   (Fern & Fable Books): customers, products, orders, order
   items, reviews. About 100,000 orders and 250,000 order items,
-  plus a deliberate amount of mess — duplicates, NULLs, orphaned
-  orders, bad ratings — that the later labs find and clean up.
+  plus a deliberate amount of mess (duplicates, NULLs, orphaned
+  orders, bad ratings) that the later labs find and clean up.
   The mess is the point; do not "fix" it in this lab.
-- **psql** — the Postgres client, on your laptop. Every lab
+- **psql**: the Postgres client, on your laptop. Every lab
   talks to the database through psql.
 
 ```text
@@ -49,7 +49,7 @@ One container, one database:
 The credentials are `chaos` / `chaos` / `chaosdb`. These are
 **local lab credentials for a database on your own laptop**.
 Never reuse them anywhere real, and never expose port 5432
-beyond your own machine — the compose file binds it to
+beyond your own machine; the compose file binds it to
 `127.0.0.1` only, on purpose.
 
 ## Steps
@@ -58,7 +58,7 @@ beyond your own machine — the compose file binds it to
 
 Follow the official instructions for your system:
 
-- **Linux:** <https://docs.docker.com/engine/install/> — install
+- **Linux:** <https://docs.docker.com/engine/install/>, install
   Docker Engine and the Compose plugin.
 - **macOS / Windows:** install Docker Desktop, then start it.
 
@@ -68,10 +68,10 @@ Prove it works:
 docker run hello-world
 ```
 
-Expect `Hello from Docker!`. If this fails, stop here — nothing
+Expect `Hello from Docker!`. If this fails, stop here; nothing
 else in this lab works until Docker does. (Docker Desktop needs
 to be running; on Linux, your user may need to be in the `docker`
-group — log out and back in after adding it.)
+group, log out and back in after adding it.)
 
 ### 2. Install psql
 
@@ -96,8 +96,8 @@ psql --version
 ```
 
 Expect `psql (PostgreSQL) 16.x` or newer. The client version
-does not have to match the server version (18.7) — psql talks
-to any server — but 16 or newer is recommended.
+does not have to match the server version (18.7) (psql talks
+to any server) but 16 or newer is recommended.
 
 ### 3. Clone the repo and start the database
 
@@ -124,7 +124,7 @@ docker logs chaos-postgres --tail 5
 
 The log's last line should say `database system is ready to
 accept connections`. If the container keeps restarting, read
-the logs — the usual cause is port 5432 already in use by a
+the logs, the usual cause is port 5432 already in use by a
 local Postgres (stop it, or change the port mapping in
 `docker-compose.yml`).
 
@@ -140,7 +140,7 @@ psql -f data/seed.sql
 
 `schema.sql` creates the five tables. `seed.sql` fills them:
 about 100,000 orders, about 250,000 order items, 60 customers,
-40 products, 404 reviews. It takes a few seconds — most of it
+40 products, 404 reviews. It takes a few seconds, most of it
 is the order items. Both files print one line per statement
 (`CREATE TABLE`, `INSERT 0 100000`, …). If psql prints an
 `ERROR`, stop and read it; do not continue to the next step
@@ -168,12 +168,12 @@ Expect `\dt` to list the five tables, `customers` to count 60,
 
 A few psql habits that will save you all series:
 
-- `\dt` — list tables. `\d customers` — describe a table
+- `\dt`: list tables. `\d customers`, describe a table
   (columns, types, constraints).
 - Every SQL statement ends with `;`. Without it, psql waits.
 - `psql` without arguments connects with the environment
   variables you exported above. If you open a new terminal,
-  export them again — or put them in your shell profile.
+  export them again, or put them in your shell profile.
 - `psql -c "SELECT ..."` runs one command without entering
   the interactive prompt. The labs use both forms.
 
@@ -184,7 +184,7 @@ bash labs/00-setup/check-env.sh
 ```
 
 Expect `10 passed, 0 failed out of 10`. If anything fails,
-the message says which check — fix that one thing and re-run.
+the message says which check, fix that one thing and re-run.
 Do not skip this: every later lab assumes these 10 pass.
 
 ### 7. See what "healthy" looks like
@@ -195,19 +195,19 @@ bash tools/check-db.sh
 
 Expect `13 passed, 0 failed`. This is the same check the
 later labs start with. It asserts the seeded row counts, so
-after Lab 04's cleanup it will fail on purpose — that is how
+after Lab 04's cleanup it will fail on purpose; that is how
 you know the cleanup happened. Until then, green means the
 database is exactly as the labs expect.
 
 ## Expected output
 
-- `docker run hello-world` — `Hello from Docker!`
-- `psql --version` — `psql (PostgreSQL) 16.x` or newer.
-- `docker compose ps` — `chaos-postgres`, healthy, up.
-- `\dt` — five tables: customers, products, orders,
+- `docker run hello-world`: `Hello from Docker!`
+- `psql --version`: `psql (PostgreSQL) 16.x` or newer.
+- `docker compose ps`: `chaos-postgres`, healthy, up.
+- `\dt`: five tables: customers, products, orders,
   order_items, reviews.
-- `SELECT count(*) FROM orders;` — 100002.
-- `bash labs/00-setup/check-env.sh` — 10 passed, 0 failed.
+- `SELECT count(*) FROM orders;`: 100002.
+- `bash labs/00-setup/check-env.sh`: 10 passed, 0 failed.
 
 ## Check your work
 
@@ -218,8 +218,8 @@ database is exactly as the labs expect.
 - [ ] `psql -c "SELECT 1;"` returns 1.
 - [ ] `\dt` lists all five tables.
 - [ ] `SELECT count(*) FROM customers;` returns 60.
-- [ ] `bash labs/00-setup/check-env.sh` — 10 passed, 0 failed.
-- [ ] `bash tools/check-db.sh` — 13 passed, 0 failed.
+- [ ] `bash labs/00-setup/check-env.sh`: 10 passed, 0 failed.
+- [ ] `bash tools/check-db.sh`: 13 passed, 0 failed.
 
 ## Gotchas
 
@@ -228,7 +228,7 @@ database is exactly as the labs expect.
   already owns the port. Stop it (`sudo systemctl stop
   postgresql`) or change the port mapping in
   `docker-compose.yml` to `"127.0.0.1:5433:5432"` and set
-  `PGPORT=5433` — but then every command in the labs needs the
+  `PGPORT=5433`, but then every command in the labs needs the
   same change, so stopping the local Postgres is simpler.
 - **Docker Desktop not running** (macOS/Windows) shows up as
   `Cannot connect to the Docker daemon`. Start Docker Desktop
@@ -236,7 +236,7 @@ database is exactly as the labs expect.
 - **`psql: command not found`** means the client is not
   installed or not on your PATH. On macOS with `libpq`, run
   `brew link --force libpq` and open a new terminal.
-- **The seed looks like it did nothing** — check you ran it
+- **The seed looks like it did nothing**: check you ran it
   against the right database. `psql -f data/seed.sql` without
   the environment variables connects to your system user and
   the `postgres` database (or fails). Export the four variables

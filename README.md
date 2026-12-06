@@ -1,12 +1,10 @@
 # SELECT * FROM Chaos
 
-A learning lab for teaching databases and SQL — by breaking a
+A learning lab for teaching databases and SQL, by breaking a
 database on purpose, and fixing it.
 
-> **SELECT \* FROM Chaos** is part of the Breaking Prod lab
-> collection — the series about data instead of
-> infrastructure. Each series stands alone, so pick any one,
-> in any order. You learn SQL the way you learn anything
+> **SELECT \* FROM Chaos** is about data instead of
+> infrastructure. You learn SQL the way you learn anything
 > that matters: against a real database, with real mess in it,
 > where the wrong query has consequences you can see.
 
@@ -27,8 +25,8 @@ done the labs in order.
 
 One database for the whole series: **Fern & Fable Books**, a
 small fictional online bookstore, running on real
-PostgreSQL in Docker. Five tables — `customers`, `products`,
-`orders`, `order_items`, `reviews` — 60 customers, 40
+PostgreSQL in Docker. Five tables (`customers`, `products`,
+`orders`, `order_items`, `reviews`) 60 customers, 40
 products, 100,002 orders, 250,005 order items, 404 reviews.
 
 And it is a mess on purpose. The seed data has duplicate
@@ -46,14 +44,14 @@ from clean data.
 | [01](labs/01-first-queries) | First Queries | SELECT, WHERE, ORDER BY, LIMIT |
 | [02](labs/02-joins) | Joins | INNER and LEFT joins, foreign keys, orphans |
 | [03](labs/03-aggregates) | Aggregates | GROUP BY, HAVING, COUNT / SUM / AVG |
-| [04](labs/04-data-quality-chaos) | Data Quality Chaos | Duplicates, NULLs, bad formats — cleaned in a transaction |
+| [04](labs/04-data-quality-chaos) | Data Quality Chaos | Duplicates, NULLs, bad formats, cleaned in a transaction |
 | [05](labs/05-indexes-and-performance) | Indexes and Performance | EXPLAIN ANALYZE, pgbench, 38 TPS → 4,100 TPS |
 | [06](labs/06-backups-users-and-safety) | Backups, Users, and Safety | pg_dump / pg_restore, roles, transactions |
 | [Capstone](labs/capstone) | The Database Is on Fire | Four faults at once, a verify script, an incident report |
 
 Each lab README has an objective, prerequisites, steps,
 expected output, and a "Check your work" list. Every lab is
-functional — you run real commands against a real database,
+functional, you run real commands against a real database,
 not read about them.
 
 ## Prerequisites
@@ -87,7 +85,16 @@ reading path) is at
 
 ## The series
 
-This is one of a series of hands-on labs — see the full list in [Breaking Prod](https://github.com/NetworkNerd1337/Breaking-Prod).
+This is one of six labs in the Infrastructure Fundamentals Series. Same formula every time: one thing, built up lab by lab, on your laptop, for $0. Pick any of them, start at Lab 00, and go in order inside that repo. You don't need to have done the others first.
+
+- [Permission Denied](https://github.com/NetworkNerd1337/Permission-Denied): Linux fundamentals on a real Ubuntu VM
+- [It's Always DNS](https://github.com/NetworkNerd1337/Its-Always-DNS): DNS and networking with BIND and Unbound
+- [Blind Spot](https://github.com/NetworkNerd1337/Blind-Spot): observability with Prometheus, Grafana, Loki and Tempo
+- **SELECT \* FROM Chaos** (this repo): databases and SQL, with PostgreSQL in Docker
+- [Merge Conflict](https://github.com/NetworkNerd1337/Merge-Conflict): Git and GitHub, untangling a real repo
+- [Works On My Machine](https://github.com/NetworkNerd1337/Works-On-My-Machine): self hosting with Docker Compose
+
+More series live on the [Learning Labs](https://ryanthomashuff.com/learning-labs/) page.
 
 ## Contributing
 
@@ -97,6 +104,6 @@ add a lab that is reading-only.
 
 ## License
 
-Apache 2.0 — see [LICENSE](LICENSE). Free, and not for sale.
+Apache 2.0, see [LICENSE](LICENSE). Free, and not for sale.
 
 Copyright 2026 Ryan Thomas Huff

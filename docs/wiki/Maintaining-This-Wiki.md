@@ -24,7 +24,7 @@ the Wiki tab and re-run the workflow.
 ## Page conventions
 
 - File names match page titles with dashes:
-  `Lab-04-Data-Quality-Chaos.md` is the page "Lab 04 —
+  `Lab-04-Data-Quality-Chaos.md` is the page "Lab 04,
   Data Quality Chaos".
 - Every page ends with a **Next** line, forming one chain:
   Home → The Reference Database → Lab 00 → … → Lab 06 →

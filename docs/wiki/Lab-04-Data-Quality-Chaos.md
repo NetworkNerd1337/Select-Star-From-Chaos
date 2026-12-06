@@ -1,6 +1,6 @@
-# Lab 04 — Data Quality Chaos
+# Lab 04: Data Quality Chaos
 
-The namesake lab. Duplicates, NULLs, bad formats — cleaned
+The namesake lab. Duplicates, NULLs, bad formats, cleaned
 with UPDATE, constraints, and transactions, and proven with
 before/after counts. About 90 minutes.
 
@@ -17,10 +17,10 @@ flowchart LR
     classDef gate fill:#1A1A1A,stroke:#C9A86A,stroke-width:2px,color:#E5E5E5
     classDef live fill:#0F2A4A,stroke:#38BDF8,stroke-width:2px,color:#E5E5E5
     classDef you fill:#14532D,stroke:#22C55E,stroke-width:2px,color:#E5E5E5
-    AUDIT[Audit — count the mess]:::live --> DECIDE[Decide the rule, write it down]:::gate
-    DECIDE --> FIX[Fix — one transaction]:::you
-    FIX --> GUARD[Guard — constraints so it cannot recur]:::code
-    GUARD --> VERIFY[Verify — before/after counts]:::live
+    AUDIT[Audit, count the mess]:::live --> DECIDE[Decide the rule, write it down]:::gate
+    DECIDE --> FIX[Fix, one transaction]:::you
+    FIX --> GUARD[Guard, constraints so it cannot recur]:::code
+    GUARD --> VERIFY[Verify, before/after counts]:::live
 ```
 
 ## Before and after
@@ -38,7 +38,7 @@ flowchart LR
 The fix re-points 3,248 orders and 18 reviews from the
 duplicate customers to the surviving ones before deleting
 them. The unpriced product gets the median cookbook price
-($28.95) — a decision, written in the README, not a guess.
+($28.95): a decision, written in the README, not a guess.
 The orphans get a placeholder "Unknown Customer", because
 deleting orders would destroy history.
 
@@ -65,7 +65,7 @@ deleting orders would destroy history.
 
 ## Check your work
 
-- [ ] `verify.sql` — all 8 checks PASS.
+- [ ] `verify.sql`: all 8 checks PASS.
 - [ ] 3,248 orders and 18 reviews were re-pointed, not
       deleted.
 - [ ] The three constraints exist and you can say what each
@@ -76,4 +76,4 @@ The full lab README, with the fix explained step by step,
 is in the repository at
 [`labs/04-data-quality-chaos/README.md`](https://github.com/NetworkNerd1337/Select-Star-From-Chaos/blob/main/labs/04-data-quality-chaos/README.md).
 
-**Next:** [Lab 05 — Indexes and Performance](Lab-05-Indexes-and-Performance)
+**Next:** [Lab 05: Indexes and Performance](Lab-05-Indexes-and-Performance)

@@ -1,4 +1,4 @@
--- queries.sql — Lab 03: aggregates.
+-- queries.sql, Lab 03: aggregates.
 --
 -- Run it:  psql -f labs/03-aggregates/queries.sql
 -- Expected results are in the comments; they were captured
@@ -36,7 +36,7 @@ GROUP BY p.category
 ORDER BY revenue DESC;
 
 -- 5. The top 10 products by revenue (Lab 02's query, with
--- the average rating alongside — a second aggregate from a
+-- the average rating alongside, a second aggregate from a
 -- fourth table).
 SELECT p.title,
        sum(oi.quantity * oi.unit_price) AS revenue,
@@ -57,7 +57,7 @@ GROUP BY p.category
 HAVING count(*) > 30000
 ORDER BY items_sold DESC;
 
--- 7. Customers with more than 1,700 orders — the heavy
+-- 7. Customers with more than 1,700 orders, the heavy
 -- buyers. (The answer is a short list, and it is NOT the
 -- list from Lab 02's name-grouped query. Compare.)
 SELECT c.customer_id, c.first_name, c.last_name,
@@ -69,7 +69,7 @@ GROUP BY c.customer_id, c.first_name, c.last_name
 HAVING count(o.order_id) > 1700
 ORDER BY orders DESC;
 
--- 8. Average rating per product, best first — but only for
+-- 8. Average rating per product, best first, but only for
 -- products with at least 5 reviews.
 SELECT p.title,
        round(avg(r.rating), 2) AS avg_rating,

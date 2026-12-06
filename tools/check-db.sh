@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# check-db.sh — prove the reference database is healthy.
+# check-db.sh, prove the reference database is healthy.
 #
 # Usage: bash tools/check-db.sh
 # Expects the compose stack up and the schema + seed loaded
@@ -15,7 +15,7 @@
 set -u
 cd "$(dirname "$0")/.."
 
-# Connection settings — same as docker-compose.yml.
+# Connection settings, same as docker-compose.yml.
 export PGHOST="${PGHOST:-localhost}"
 export PGPORT="${PGPORT:-5432}"
 export PGUSER="${PGUSER:-chaos}"

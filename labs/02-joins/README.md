@@ -1,20 +1,20 @@
-# Lab 02 — Joins
+# Lab 02: Joins
 
 Combine tables, and learn the two ways a join can lie to you.
 
 > **Purpose:** one table is a list; two tables joined is a
-> story. This lab is where SQL starts paying off — and where
+> story. This lab is where SQL starts paying off, and where
 > it starts lying, twice, in ways that look exactly like
 > correct answers.
 
 | Time | Level | You need first |
 | --- | --- | --- |
-| About 60 minutes | Novice | Lab 01 — you can SELECT, filter, and sort |
+| About 60 minutes | Novice | Lab 01: you can SELECT, filter, and sort |
 
 ## What you are joining
 
-Three tables, one story: `customers` — `orders` —
-`order_items` — `products`. An order belongs to a customer
+Three tables, one story: `customers`, `orders`,
+`order_items`, `products`. An order belongs to a customer
 (`orders.customer_id`), an order has items
 (`order_items.order_id`), and each item is a product
 (`order_items.product_id`).
@@ -24,7 +24,7 @@ Two facts from Lab 01 matter here:
 - There are 100,002 orders, not 100,000. Two are orphans.
 - The top customers by name are Umar Novak (3,378 orders),
   Yusuf Owens (3,282), and Maya Chen (3,189). Remember those
-  numbers — this lab shows why two of them are wrong.
+  numbers, this lab shows why two of them are wrong.
 
 ## Steps
 
@@ -43,14 +43,14 @@ LIMIT 10;
 every order is matched to the customer who placed it. `JOIN`
 alone means `INNER JOIN`: an order with no matching customer
 is silently dropped from the result. Keep that sentence in
-mind — step 6 is about the rows it drops.
+mind, step 6 is about the rows it drops.
 
 The letters `o` and `c` are table aliases. They are not
 optional decoration: `customer_id` exists in both tables, so
 an unqualified `customer_id` is ambiguous and Postgres
 refuses the query. Alias every table, qualify every shared
 column name. The error for forgetting is `column reference
-"customer_id" is ambiguous` — you will see it often enough
+"customer_id" is ambiguous`, you will see it often enough
 that it should feel familiar, not alarming.
 
 ### 2. Revenue per product
@@ -72,10 +72,10 @@ the first query that earns its keep: three tables, one
 answer, no application code.
 
 Note the `GROUP BY`: it lists `p.product_id, p.title,
-p.author` — every non-aggregated column in the SELECT must
+p.author`, every non-aggregated column in the SELECT must
 appear in the GROUP BY. (Grouping by `product_id` alone
 would be enough for Postgres, since the title and author are
-functionally dependent on it — but listing all three is
+functionally dependent on it, but listing all three is
 clearer, and it works on every database, not just Postgres.)
 
 ### 3. LEFT JOIN finds what is missing
@@ -88,11 +88,11 @@ WHERE oi.order_item_id IS NULL;
 ```
 
 Expect exactly 1 row: `The Unwritten Cookbook` by Milo
-Grant — the product that was never priced (Lab 01) was also
+Grant, the product that was never priced (Lab 01) was also
 never ordered. `LEFT JOIN` keeps every row from the left
 table even when nothing matches on the right; the unmatched
 rows get NULLs, and `WHERE oi.order_item_id IS NULL` keeps
-only those. This pattern — LEFT JOIN plus IS NULL — is the
+only those. This pattern (LEFT JOIN plus IS NULL) is the
 standard way to ask "what has never happened".
 
 The mirror image:
@@ -105,7 +105,7 @@ WHERE o.order_id IS NULL;
 ```
 
 Expect 0 rows: every customer has ordered at least once.
-Zero is an answer, not an error — it means the thing you
+Zero is an answer, not an error; it means the thing you
 were looking for does not exist.
 
 ### 4. The orphaned orders
@@ -128,11 +128,11 @@ Expect exactly 2 rows:
 ```
 
 These are the extra two from Lab 01. Their `customer_id`
-values (999901, 999902) do not exist in `customers` — the
+values (999901, 999902) do not exist in `customers`; the
 orders point at nobody. That is possible only because
 `orders.customer_id` has no foreign key (see
 `data/schema.sql`). An `INNER JOIN` in step 1 dropped them
-silently; a `LEFT JOIN` shows them. Neither is wrong — but
+silently; a `LEFT JOIN` shows them. Neither is wrong, but
 only one of them tells you they exist.
 
 Run `psql -f labs/02-joins/orphans.sql` for the full picture:
@@ -170,13 +170,13 @@ Ravi Baker 1,793; Ivy Rossi 1,788; Priya Nair 1,757. The
 top customer has 1,793 orders, not 3,378. The name version
 was lying: there are **two** Umar Novaks (customer 31 and
 customer 43), **two** Yusuf Owenses (44 and 59), and **two**
-Maya Chens (1 and 2 — the duplicate pair from the seed).
+Maya Chens (1 and 2; the duplicate pair from the seed).
 Grouping by name merged two different people into one row
 and doubled their counts.
 
 The rule: **group by the key, never by the label.** Names
 are not unique; IDs are. Any report grouped by a person's
-name is suspect until you check for duplicates — and Lab 04
+name is suspect until you check for duplicates, and Lab 04
 is where these duplicates get cleaned up.
 
 ### 6. Run the whole file
@@ -186,20 +186,20 @@ psql -f labs/02-joins/queries.sql
 ```
 
 All seven queries, in order. Compare each result with the
-comments in the file — especially queries 1 and 2, which are
+comments in the file, especially queries 1 and 2, which are
 the trap and the fix, side by side.
 
 ## Expected output
 
-- Top product by revenue — `The Midnight Pantry`,
+- Top product by revenue: `The Midnight Pantry`,
   $528,907.50.
-- Products never ordered — exactly 1: `The Unwritten
+- Products never ordered: exactly 1: `The Unwritten
   Cookbook`.
-- Customers never ordered — 0.
-- Orphaned orders — exactly 2: order 100001 (customer
+- Customers never ordered: 0.
+- Orphaned orders: exactly 2: order 100001 (customer
   999901) and order 100002 (customer 999902).
-- Top customer by name — Umar Novak, 3,378 (wrong: two
-  people). Top customer by ID — Ravi Baker (customer 22),
+- Top customer by name: Umar Novak, 3,378 (wrong: two
+  people). Top customer by ID, Ravi Baker (customer 22),
   1,793 (right).
 
 ## Check your work
@@ -211,7 +211,7 @@ the trap and the fix, side by side.
 - [ ] The orphan query returns exactly 2 rows, order IDs
       100001 and 100002.
 - [ ] The name-grouped top 5 and the ID-grouped top 5 differ
-      — and you can say why.
+      and you can say why.
 - [ ] `psql -f labs/02-joins/queries.sql` runs all seven
       queries with no errors.
 - [ ] `psql -f labs/02-joins/orphans.sql` runs cleanly.
@@ -230,5 +230,5 @@ the trap and the fix, side by side.
 - **Never GROUP BY a name.** Group by the ID. Names collide;
   IDs do not.
 - **The orphan orders have real items.** Deleting them is
-  not obviously right — Lab 04 decides what to do with them,
+  not obviously right. Lab 04 decides what to do with them,
   and the answer is not "delete and forget".

@@ -1,11 +1,11 @@
--- queries.sql — Lab 02: joins.
+-- queries.sql, Lab 02: joins.
 --
 -- Run it:  psql -f labs/02-joins/queries.sql
 -- Or paste one query at a time into psql. The second way
 -- teaches more. Expected results are in the comments; they
 -- were captured from a real run of the seed.
 
--- 1. The top 5 customers by number of orders — by name.
+-- 1. The top 5 customers by number of orders, by name.
 -- WARNING: this query has a trap in it. Read the Lab 02
 -- README step 5 before you trust the answer.
 SELECT c.first_name, c.last_name, count(o.order_id) AS orders
@@ -25,7 +25,7 @@ ORDER BY orders DESC
 LIMIT 5;
 
 -- 3. Every order with its customer's name and email.
--- (Do NOT run this without LIMIT on the full table — it is
+-- (Do NOT run this without LIMIT on the full table, it is
 -- 100,000 rows. The LIMIT is the point.)
 SELECT o.order_id, o.order_date, o.status, o.total,
        c.first_name, c.last_name, c.email

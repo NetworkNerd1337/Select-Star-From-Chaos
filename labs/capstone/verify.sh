@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# verify.sh — Capstone: prove the incident is fixed.
+# verify.sh, Capstone: prove the incident is fixed.
 #
 # Usage: bash labs/capstone/verify.sh
 # Expects the capstone fixed: duplicates merged, orphans
 # re-pointed, totals recomputed, reviews restored, and the
 # order-items index created and KEPT (this time the index
-# stays — the incident report explains why).
+# stays, the incident report explains why).
 #
 # Prints PASS/FAIL per check and exits non-zero if anything
 # fails. All 10 must pass.

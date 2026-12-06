@@ -1,10 +1,10 @@
-# docker-compose.yml — the reference database.
+# docker-compose.yml, the reference database.
 #
 # One container, one database, the whole series:
 #   docker compose up -d
 #
 # Postgres 18.7 (official image, pinned). The database is
-# chaosdb, the user is chaos, the password is chaos — these are
+# chaosdb, the user is chaos, the password is chaos, these are
 # LOCAL LAB CREDENTIALS for a database on your own laptop. Never
 # reuse them anywhere real, and never expose port 5432 beyond
 # your own machine (the port mapping below binds localhost only).

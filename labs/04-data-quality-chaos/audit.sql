@@ -1,8 +1,8 @@
--- audit.sql — Lab 04: measure the mess before you touch it.
+-- audit.sql, Lab 04: measure the mess before you touch it.
 --
 -- Run it:  psql -f labs/04-data-quality-chaos/audit.sql
 -- Every number here is a claim about the seed data. Write the
--- numbers down — verify.sql at the end of the lab re-runs the
+-- numbers down, verify.sql at the end of the lab re-runs the
 -- same checks and every one of them must be zero (except the
 -- one that is supposed to stay).
 --
@@ -13,8 +13,8 @@
 --   bad_ratings            2
 --   null_price_products    1
 --   negative_stock         1
---   null_emails            1  (legitimate — kept, not fixed)
---   guest_reviews          1  (legitimate — kept, not fixed)
+--   null_emails            1  (legitimate, kept, not fixed)
+--   guest_reviews          1  (legitimate, kept, not fixed)
 
 -- 1. Same email, more than one customer (case-insensitive).
 SELECT lower(email) AS email, count(*) AS customers,
@@ -49,7 +49,7 @@ SELECT product_id, title, price, stock
 FROM products
 WHERE price IS NULL OR stock < 0;
 
--- 6. Customers with no email (legitimate — one signup never
+-- 6. Customers with no email (legitimate, one signup never
 -- gave one). This one is measured, not fixed.
 SELECT customer_id, first_name, last_name
 FROM customers

@@ -11,8 +11,8 @@ and they are the same ones that shaped the series.
   belong here.
 - **One reference database.** Every lab uses the same Fern &
   Fable seed. If your change needs new data, add it to the
-  seed in `data/` and update the counts in `VERIFICATION.md`,
-  the lab READMEs, and `tests/test_sql.py` — all of them.
+  seed in `data/` and update the counts in the lab READMEs
+  and in `tests/test_sql.py`, both of them.
 - **Numbers must be real.** Every "expected output" in a lab
   README is either observed output from a real run, or
   labelled as an example. If you change the seed, re-run the
@@ -23,16 +23,15 @@ and they are the same ones that shaped the series.
 ## How to contribute
 
 1. Fork the repository and create a branch.
-2. Make your change. Keep it focused — one lab, or one fix.
+2. Make your change. Keep it focused; one lab, or one fix.
 3. Run the checks:
    ```bash
    bash tools/reset-db.sh
    python3 -m pytest tests/ -v
    bash -n labs/*/*.sh tools/*.sh
    ```
-4. Update `VERIFICATION.md` if your change alters what was
-   verified, and update the wiki pages in `docs/wiki/` if it
-   changes what a learner reads.
+4. Update the wiki pages in `docs/wiki/` if your change
+   alters what a learner reads.
 5. Open a pull request with a short description of what
    changed and what you ran to verify it.
 

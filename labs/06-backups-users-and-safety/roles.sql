@@ -1,12 +1,12 @@
--- roles.sql — Lab 06: least privilege.
+-- roles.sql, Lab 06: least privilege.
 --
 -- Run it as chaos (the superuser):  psql -f labs/06-backups-users-and-safety/roles.sql
 -- Creates two login roles and grants each exactly what it
--- needs — nothing more.
+-- needs, nothing more.
 --
---   shop_read  — can read everything, change nothing.
+--   shop_read, can read everything, change nothing.
 --                 The reporting / dashboard user.
---   shop_write — can read and change rows, but cannot change
+--   shop_write, can read and change rows, but cannot change
 --                 the schema (no DROP, no ALTER, no TRUNCATE
 --                 beyond what DELETE allows, no CREATE).
 --

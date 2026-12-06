@@ -1,7 +1,7 @@
-# Lab 00 — Setup
+# Lab 00: Setup
 
 Install Docker, launch Postgres, connect with psql, load the
-seed data. About 45 minutes. Do this first — every other lab
+seed data. About 45 minutes. Do this first; every other lab
 assumes it.
 
 ## What you need
@@ -29,7 +29,7 @@ docker compose up -d
 
 This pulls `postgres:18.7` on the first run (about 300 MB),
 starts one container, and waits for it to become healthy.
-The container listens on localhost only — nothing here is
+The container listens on localhost only; nothing here is
 reachable from your network.
 
 **3. Check the environment.**
@@ -66,7 +66,7 @@ Password: `chaos`. Then `\dt` (the five tables) and
 ## The environment, in one paragraph
 
 One container, one database (`chaosdb`), one user (`chaos`,
-a superuser — fine for a lab on your laptop, never for
+a superuser, fine for a lab on your laptop, never for
 production). The data lives in a Docker volume called
 `pgdata`, so it survives container restarts; `docker compose
 down -v` is the only way to lose it, and `reset-db.sh` is
@@ -74,8 +74,8 @@ the way back.
 
 ## Check your work
 
-- [ ] `check-env.sh` — 10 passed, 0 failed.
-- [ ] `check-db.sh` — 13 passed, 0 failed.
+- [ ] `check-env.sh`: 10 passed, 0 failed.
+- [ ] `check-db.sh`: 13 passed, 0 failed.
 - [ ] `\dt` lists all five tables.
 - [ ] `SELECT count(*) FROM orders;` returns 100002.
 
@@ -83,4 +83,4 @@ The full lab README, with expected output and gotchas, is
 in the repository at
 [`labs/00-setup/README.md`](https://github.com/NetworkNerd1337/Select-Star-From-Chaos/blob/main/labs/00-setup/README.md).
 
-**Next:** [Lab 01 — First Queries](Lab-01-First-Queries)
+**Next:** [Lab 01: First Queries](Lab-01-First-Queries)

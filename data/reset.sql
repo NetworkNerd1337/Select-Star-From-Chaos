@@ -1,4 +1,4 @@
--- reset.sql — wipe the database and rebuild it from scratch.
+-- reset.sql, wipe the database and rebuild it from scratch.
 --
 -- Drops all five tables, then loads schema.sql and seed.sql.
 -- Run from the repo root:
@@ -7,7 +7,7 @@
 -- against the compose stack.
 --
 -- WARNING: this deletes all data, including any fixes you made
--- in the labs. That is the point — Lab 04 and the capstone both
+-- in the labs. That is the point, Lab 04 and the capstone both
 -- start from a clean, messy database, and this is how you get
 -- back there.
 

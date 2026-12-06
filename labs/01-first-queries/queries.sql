@@ -1,4 +1,4 @@
--- queries.sql — Lab 01: first queries.
+-- queries.sql, Lab 01: first queries.
 --
 -- Run it:  psql -f labs/01-first-queries/queries.sql
 -- Or paste one query at a time into psql and read the result
@@ -6,7 +6,7 @@
 --
 -- Every query here reads from the seeded Fern & Fable data.
 -- Expected row counts are in the comments; they were captured
--- from a real run of the seed (see VERIFICATION.md).
+-- from a real run of the seed.
 
 -- 1. How many customers do we have?
 SELECT count(*) AS customers FROM customers;
@@ -40,13 +40,13 @@ WHERE email IS NULL;
 
 -- 7. Orders from the last 30 days of data.
 -- (The data ends 2026-11-30, so "last 30 days" is measured
--- from the newest order, not from today — now() would find
+-- from the newest order, not from today, now() would find
 -- nothing, because the data is historical.)
 SELECT count(*) AS recent_orders
 FROM orders
 WHERE order_date >= (SELECT max(order_date) FROM orders) - INTERVAL '30 days';
 
--- 8. Paid orders only — and how many are NOT paid.
+-- 8. Paid orders only, and how many are NOT paid.
 SELECT count(*) AS paid_orders
 FROM orders
 WHERE status = 'paid';

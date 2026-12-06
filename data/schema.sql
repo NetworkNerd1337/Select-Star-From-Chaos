@@ -1,4 +1,4 @@
--- schema.sql — Fern & Fable Books: the reference database.
+-- schema.sql, Fern & Fable Books: the reference database.
 --
 -- Five tables, one small online bookstore. This schema is the same
 -- for every lab in the series; the labs build on it in order.
@@ -72,4 +72,4 @@ CREATE TABLE IF NOT EXISTS reviews (
 -- docs/wiki/The-Reference-Database.md and checked by
 -- tools/check-db.sh. Roughly: 60 customers, 40 products,
 -- about 100,000 orders, about 250,000 order items, about 400
--- reviews — plus the deliberate mess described in data/seed.sql.
+-- reviews, plus the deliberate mess described in data/seed.sql.

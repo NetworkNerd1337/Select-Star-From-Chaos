@@ -55,7 +55,7 @@ jobs:
           import glob, sys, yaml
           bad = []
           # The ** glob skips hidden directories, so .github needs its
-          # own pattern — otherwise the workflow files themselves are
+          # own pattern, otherwise the workflow files themselves are
           # never validated.
           patterns = ['**/*.yml', '**/*.yaml',
                       '.github/**/*.yml', '.github/**/*.yaml']
@@ -128,12 +128,12 @@ jobs:
       - name: Break the database and prove the capstone checker catches it
         run: |
           # Fresh seed, then break it. verify.sh MUST fail on the
-          # broken database — a checker that passes on a broken
+          # broken database, a checker that passes on a broken
           # database is worse than no checker.
           psql -v ON_ERROR_STOP=1 -f data/reset.sql
           psql -v ON_ERROR_STOP=1 -f labs/capstone/break-it.sql
           if bash labs/capstone/verify.sh; then
-            echo "verify.sh passed on a broken database — it should have failed."
+            echo "verify.sh passed on a broken database, it should have failed."
             exit 1
           fi
           echo "verify.sh correctly failed on the broken database."

@@ -1,4 +1,4 @@
--- break-it.sql — Capstone: break the database four ways.
+-- break-it.sql, Capstone: break the database four ways.
 --
 -- Run it ONLY after step 1 of the capstone README (reset to
 -- the seed, then take a backup with backup.sh). It breaks
@@ -9,7 +9,7 @@
 --      new orphan order (customer 999999).
 --   2. Two order totals wrong by exactly 500 (orders 10, 20).
 --   3. The reviews table is dropped outright.
---   4. The dashboard query is slow again — no data change,
+--   4. The dashboard query is slow again, no data change,
 --      just the missing index and the to_char() predicate.
 --      (Fault 4 needs no SQL here; the README gives you the
 --      slow query and you diagnose it with EXPLAIN ANALYZE.)

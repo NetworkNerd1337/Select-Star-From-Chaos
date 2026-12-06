@@ -13,7 +13,7 @@ Connection comes from the environment, same as psql:
 PGHOST (default localhost), PGPORT (5432), PGUSER (chaos),
 PGDATABASE (chaosdb), PGPASSWORD (chaos).
 
-Every test shells out to psql — the same tool learners use —
+Every test shells out to psql, the same tool learners use,
 so there is no Python database driver to install. If psql is
 not on PATH, every test fails with a clear error.
 """
@@ -194,7 +194,7 @@ def test_five_tables_exist():
 
 def test_orders_has_no_fk_to_customers():
     """The seed deliberately has NO foreign key on
-    orders.customer_id — that is why orphans are possible."""
+    orders.customer_id, that is why orphans are possible."""
     assert scalar(
         "SELECT count(*) FROM pg_constraint "
         "WHERE conrelid = 'orders'::regclass "
@@ -204,7 +204,7 @@ def test_orders_has_no_fk_to_customers():
 
 
 def test_reviews_has_no_rating_check():
-    """The seed deliberately has NO CHECK on reviews.rating —
+    """The seed deliberately has NO CHECK on reviews.rating,
     that is why a rating of 6 got in."""
     assert scalar(
         "SELECT count(*) FROM pg_constraint "

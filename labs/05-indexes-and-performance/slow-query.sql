@@ -1,10 +1,10 @@
--- slow-query.sql — Lab 05: one slow query, three ways.
+-- slow-query.sql, Lab 05: one slow query, three ways.
 --
 -- Run it:  psql -f labs/05-indexes-and-performance/slow-query.sql
 -- Read the EXPLAIN ANALYZE output for each query. The numbers
 -- below were measured on the builder's machine (Postgres 16,
 -- small VM); yours will differ in absolute terms, but the
--- shape — what the planner does — will be the same.
+-- shape, what the planner does, will be the same.
 --
 -- Query 1 is the slow one: a dashboard query for March 2026
 -- revenue by product. It takes ~200 ms and reads every row of
@@ -17,7 +17,7 @@
 -- a Bitmap Index Scan instead of a Seq Scan.
 --
 -- Query 3 is a single-order lookup: 56 ms without an index
--- on order_items(order_id), 0.14 ms with one — about 400x
+-- on order_items(order_id), 0.14 ms with one, about 400x
 -- faster. That is the query benchmark.pgbench hammers under
 -- load in measure.sh.
 
