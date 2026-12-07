@@ -55,7 +55,7 @@ bash labs/06-backups-users-and-safety/backup.sh
 ```
 
 You are about to need this backup in step 4. If you skip
-this step, fault 3 is unfixable; there is no other copy of
+this step, fault 3 is unfixable. There is no other copy of
 the reviews table. That is not a trick; it is the lesson.
 Write down the backup filename.
 
@@ -65,7 +65,7 @@ Write down the backup filename.
 psql -f labs/capstone/break-it.sql
 ```
 
-Read the file first; it says exactly what it breaks. After
+Read the file first. It says exactly what it breaks. After
 it runs: 61 customers, 100,003 orders, 3 orphan orders, 6
 mismatched totals (the seed's 3, plus 2 new ones, plus the
 orphan with a total and no items), and no reviews table at
@@ -80,7 +80,7 @@ Run the Lab 04 audit:
 psql -f labs/04-data-quality-chaos/audit.sql
 ```
 
-It will error partway through; the bad-ratings query
+It will error partway through. The bad-ratings query
 references `reviews`, which no longer exists. That error IS
 a finding: it is how you confirm fault 3. The checks that
 do run will show the duplicates (now 3 Mayas), the orphans
@@ -118,7 +118,7 @@ pg_restore -d chaosdb --table=reviews backups/chaosdb-*.dump
 
 (Use the actual filename from step 1.) Then check:
 `SELECT count(*) FROM reviews;`, 404. The restore brings
-the table back WITH its two bad ratings (0 and 6); the
+the table back WITH its two bad ratings (0 and 6). The
 backup was taken from the seed, mess included. Delete them,
 Lab 04 style:
 
@@ -150,7 +150,7 @@ FROM extra WHERE orders.customer_id = extra.customer_id;
 ```
 
 Run the same `UPDATE` against `reviews` (with the `dup`
-and `extra` CTEs repeated; a CTE lives for one statement
+and `extra` CTEs repeated. A CTE lives for one statement
 only), then delete the extras:
 
 ```sql
@@ -195,7 +195,7 @@ CREATE INDEX idx_orders_date ON orders (order_date);
 
 And the dashboard query is rewritten to a date range (Lab
 05, query 2). This time the indexes stay: the order-detail
-lookup is a hot path; the incident report is where you
+lookup is a hot path. The incident report is where you
 justify keeping them, with the pgbench numbers from Lab 05
 (38 TPS without, 4,100 with).
 
@@ -246,7 +246,7 @@ happens again.
 - [ ] The duplicate merge and orphan re-pointing are in one
       transaction.
 - [ ] The item-less orphan's total is 0, not 42.
-- [ ] Both indexes exist when you finish; this time they
+- [ ] Both indexes exist when you finish. This time they
       stay.
 - [ ] `verify.sh`: 10 passed, 0 failed.
 - [ ] The incident report is filled in.

@@ -43,7 +43,7 @@ $13.50, max $1,161.96 (the max is one of the wrong totals).
   the application and is wrong in three places; the line
   items are the source of truth.
 - **Averages lie politely.** The average order is $101.74,
-  but the median is lower and the max is $1,161.96; a
+  but the median is lower and the max is $1,161.96. A
   handful of big orders pull the average up. Always ask for
   the min and the max alongside the average.
 

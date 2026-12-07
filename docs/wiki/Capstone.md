@@ -30,7 +30,7 @@ orders. Four faults:
 3. **Break it** (`psql -f labs/capstone/break-it.sql`): 61
    customers, 100,003 orders, 3 orphans, 6 wrong totals, no
    reviews table.
-4. **Diagnose before you fix.** Run the Lab 04 audit; it
+4. **Diagnose before you fix.** Run the Lab 04 audit. It
    errors on the reviews checks, and that error IS the
    diagnosis for fault 3. Measure the slow query with the
    Lab 05 file. Write the findings down before changing
@@ -76,7 +76,7 @@ orders. Four faults:
 - [ ] The merge and the orphan re-pointing are in one
       transaction.
 - [ ] The item-less orphan's total is 0.
-- [ ] Both indexes exist when you finish; this time they
+- [ ] Both indexes exist when you finish. This time they
       stay.
 - [ ] `verify.sh`: 10 passed, 0 failed.
 - [ ] The incident report is filled in.

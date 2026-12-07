@@ -49,7 +49,7 @@ One container, one database:
 The credentials are `chaos` / `chaos` / `chaosdb`. These are
 **local lab credentials for a database on your own laptop**.
 Never reuse them anywhere real, and never expose port 5432
-beyond your own machine; the compose file binds it to
+beyond your own machine. The compose file binds it to
 `127.0.0.1` only, on purpose.
 
 ## Steps
@@ -68,7 +68,7 @@ Prove it works:
 docker run hello-world
 ```
 
-Expect `Hello from Docker!`. If this fails, stop here; nothing
+Expect `Hello from Docker!`. If this fails, stop here. Nothing
 else in this lab works until Docker does. (Docker Desktop needs
 to be running; on Linux, your user may need to be in the `docker`
 group, log out and back in after adding it.)
@@ -195,7 +195,7 @@ bash tools/check-db.sh
 
 Expect `13 passed, 0 failed`. This is the same check the
 later labs start with. It asserts the seeded row counts, so
-after Lab 04's cleanup it will fail on purpose; that is how
+after Lab 04's cleanup it will fail on purpose. That is how
 you know the cleanup happened. Until then, green means the
 database is exactly as the labs expect.
 

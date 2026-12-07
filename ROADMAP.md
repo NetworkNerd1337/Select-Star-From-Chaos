@@ -1,7 +1,7 @@
 # Roadmap
 
 Planned follow-ups for SELECT * FROM Chaos. Everything here
-is **planned, not promised**; the labs that exist are the
+is **planned, not promised**. The labs that exist are the
 labs that exist.
 
 ## Next

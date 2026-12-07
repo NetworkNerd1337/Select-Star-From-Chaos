@@ -79,7 +79,7 @@ whole point of the lab: it is what a real accident looks
 like, and it is not subtle. There is no undo. There is no
 recycle bin. There is only the backup from step 1.
 
-If your hands are shaking, good; that is the correct
+If your hands are shaking, good. That is the correct
 emotional response to DROP TABLE, and it is why step 1 came
 first.
 
@@ -93,7 +93,7 @@ bash labs/06-backups-users-and-safety/restore.sh backups/chaosdb-*.dump
 have more than one backup.) The script drops the database,
 recreates it empty, and loads the dump. Then it runs
 `tools/check-db.sh` for you. Compare the counts with the
-numbers from step 2; they must match exactly. If they do,
+numbers from step 2. They must match exactly. If they do,
 the restore worked. If they do not, do not improvise: run
 `bash tools/reset-db.sh` to get back to the seed, and read
 the restore output for the error.

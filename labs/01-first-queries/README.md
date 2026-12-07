@@ -16,7 +16,7 @@ answers.
 
 The Fern & Fable Books database from Lab 00: 60 customers, 40
 products, about 100,000 orders. All the answers in this lab
-come from that data; nothing is invented, and every query in
+come from that data. Nothing is invented, and every query in
 `queries.sql` was run against the real seed. If your numbers
 differ from the ones here, your seed loaded differently; run
 `bash tools/check-db.sh` before going further.
@@ -77,7 +77,7 @@ ORDER BY price ASC;
 
 Expect 6 rows (there are six mysteries). `WHERE` keeps only
 the rows that match. Text comparisons are case-sensitive:
-`WHERE category = 'mystery'` returns 0 rows; the data says
+`WHERE category = 'mystery'` returns 0 rows. The data says
 `Mystery`. Remember that; Lab 04 is partly about what
 case-sensitivity hides.
 
@@ -101,7 +101,7 @@ WHERE email IS NULL;
 
 Expect 1 row: Priya Nair. This is the most common beginner
 mistake in SQL, so learn it now: **NULL means "no value", and
-no value is equal to anything; not even to another NULL.**
+no value is equal to anything, not even to another NULL.**
 `WHERE email = NULL` returns 0 rows, always, with no error.
 The test is always `IS NULL` or `IS NOT NULL`.
 
@@ -112,7 +112,7 @@ SELECT count(*) FROM customers WHERE email IS NOT NULL;
 ```
 
 Expect 59. 59 + 1 = 60. If your two counts do not add up to
-the total, one of them is wrong; that is the check.
+the total, one of them is wrong. That is the check.
 
 ### 5. Dates are data too
 
@@ -172,7 +172,7 @@ psql -f labs/01-first-queries/queries.sql
 
 All ten queries run in order. Compare each result with the
 comments in the file. If one differs, re-run that query alone
-and read it carefully; the difference is usually a filter you
+and read it carefully. The difference is usually a filter you
 misread, not a broken database.
 
 ## Expected output
@@ -193,7 +193,7 @@ misread, not a broken database.
 - [ ] `SELECT count(*) FROM customers;` returns 60.
 - [ ] `SELECT count(*) FROM orders;` returns 100002.
 - [ ] `WHERE email IS NULL` returns exactly 1 row.
-- [ ] `WHERE email = NULL` returns 0 rows: and you know why.
+- [ ] `WHERE email = NULL` returns 0 rows, and you know why.
 - [ ] `SELECT min(order_date), max(order_date) FROM orders;`
       shows the data ending 2026-11-30.
 - [ ] `psql -f labs/01-first-queries/queries.sql` runs all ten

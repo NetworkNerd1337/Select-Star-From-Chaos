@@ -89,7 +89,7 @@ the name, and Labs 02 to 04 exist to find it and clean it up.
 | Duplicate customers | Maya Chen, ids 1 and 2, same email, different case | Lab 02 / Lab 04 |
 | Duplicate customers | Tom / Thomas Okafor, ids 3 and 4, same email | Lab 02 / Lab 04 |
 | Orphan orders | Orders 100001, 100002 → customers 999901, 999902, who do not exist | Lab 02 |
-| Wrong totals | Orders 1, 2, 3; each exactly $1,000 too high | Lab 04 |
+| Wrong totals | Orders 1, 2, 3: each exactly $1,000 too high | Lab 04 |
 | Bad ratings | Review 401 (rating 0), review 402 (rating 6) | Lab 04 |
 | NULL price | Product 40, "The Unwritten Cookbook" | Lab 04 |
 | Negative stock | Product 39, "The Disappearing Spoon", stock −3 | Lab 04 |
@@ -113,7 +113,7 @@ psql -h localhost -U chaos -d chaosdb
 ```
 
 User `chaos`, password `chaos`, database `chaosdb`. The
-container listens on localhost only (port 5432); nothing
+container listens on localhost only (port 5432). Nothing
 here is reachable from your network.
 
 ## What "healthy" looks like

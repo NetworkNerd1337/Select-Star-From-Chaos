@@ -24,7 +24,7 @@ psql ships with the Postgres client package, but some
 minimal installs omit it. Install `postgresql-client`
 (Linux: `sudo apt install postgresql-client`; macOS:
 `brew install postgresql`). The labs need psql, not just
-Docker, it is the tool you work in.
+Docker. It is the tool you work in.
 
 ## `password authentication failed for user "chaos"`
 
@@ -89,7 +89,7 @@ database first, use the script instead of calling
 
 ## `verify.sh` fails on one check
 
-Read the check that failed; it names the fault. Do not
+Read the check that failed. It names the fault. Do not
 edit `verify.sh` to make it pass; the checks are the
 incident's definition of done. If the database is beyond
 repair, `bash tools/reset-db.sh` gets you back to the seed,

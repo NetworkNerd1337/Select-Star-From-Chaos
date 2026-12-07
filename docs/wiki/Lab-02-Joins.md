@@ -43,7 +43,7 @@ orphan hunt is in `labs/02-joins/orphans.sql`.
 | INNER JOIN orders → customers | 100,000 rows |
 | LEFT JOIN orders → customers | 100,002 rows |
 | Orphan orders | 2 (100001, 100002) |
-| Products never ordered | 1 (id 40; the one with no price) |
+| Products never ordered | 1 (id 40: the one with no price) |
 | Customers who never ordered | 0 |
 | Top product by revenue | `The Midnight Pantry`, $528,907.50 |
 

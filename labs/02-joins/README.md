@@ -88,7 +88,7 @@ WHERE oi.order_item_id IS NULL;
 ```
 
 Expect exactly 1 row: `The Unwritten Cookbook` by Milo
-Grant, the product that was never priced (Lab 01) was also
+Grant. The product that was never priced (Lab 01) was also
 never ordered. `LEFT JOIN` keeps every row from the left
 table even when nothing matches on the right; the unmatched
 rows get NULLs, and `WHERE oi.order_item_id IS NULL` keeps
@@ -105,7 +105,7 @@ WHERE o.order_id IS NULL;
 ```
 
 Expect 0 rows: every customer has ordered at least once.
-Zero is an answer, not an error; it means the thing you
+Zero is an answer, not an error. It means the thing you
 were looking for does not exist.
 
 ### 4. The orphaned orders
@@ -128,7 +128,7 @@ Expect exactly 2 rows:
 ```
 
 These are the extra two from Lab 01. Their `customer_id`
-values (999901, 999902) do not exist in `customers`; the
+values (999901, 999902) do not exist in `customers`. The
 orders point at nobody. That is possible only because
 `orders.customer_id` has no foreign key (see
 `data/schema.sql`). An `INNER JOIN` in step 1 dropped them
@@ -170,7 +170,7 @@ Ravi Baker 1,793; Ivy Rossi 1,788; Priya Nair 1,757. The
 top customer has 1,793 orders, not 3,378. The name version
 was lying: there are **two** Umar Novaks (customer 31 and
 customer 43), **two** Yusuf Owenses (44 and 59), and **two**
-Maya Chens (1 and 2; the duplicate pair from the seed).
+Maya Chens (1 and 2, the duplicate pair from the seed).
 Grouping by name merged two different people into one row
 and doubled their counts.
 

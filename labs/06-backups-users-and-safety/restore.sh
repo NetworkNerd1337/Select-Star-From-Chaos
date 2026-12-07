@@ -6,7 +6,7 @@
 #
 # Drops the chaosdb database, recreates it empty, and loads
 # the dump with pg_restore. The drop and create connect to the
-# maintenance database (postgres), not to chaosdb, you cannot
+# maintenance database (postgres), not to chaosdb. You cannot
 # drop a database you are connected to.
 #
 # WARNING: this deletes the live database and replaces it with

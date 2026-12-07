@@ -1,7 +1,7 @@
 # Lab 04: Data-Quality Chaos
 
 The database is lying to you in seven small ways. Find them,
-measure them, and fix them; then make it impossible for them
+measure them, and fix them, then make it impossible for them
 to come back.
 
 > **Purpose:** this is the namesake lab, and the one that
@@ -81,7 +81,7 @@ psql -f labs/04-data-quality-chaos/fix.sql
 ```
 
 Everything runs inside one transaction (`BEGIN` …
-`COMMIT`). If any statement fails, nothing is saved; the
+`COMMIT`). If any statement fails, nothing is saved. The
 database is exactly as it was. That is the point of the
 transaction: a half-finished cleanup is worse than no
 cleanup, because it leaves the data in a state nobody
@@ -112,7 +112,7 @@ point at fails. Nothing is lost except a duplicate row.
 
 **Orphans are kept, not deleted.** The two orphan orders are
 real revenue ($53.97 and $119.94) for real books. Deleting
-them would make the revenue history wrong; the monthly
+them would make the revenue history wrong. The monthly
 totals from Lab 03 would change, and nobody would know why.
 Instead they are re-pointed to a placeholder customer,
 "Unknown Customer", and kept. The placeholder is honest: it
@@ -177,7 +177,7 @@ telling you your cleanup is incomplete.
 - **Running fix.sql twice fails.** The second run finds no
   duplicates to merge and the `CREATE UNIQUE INDEX` fails
   because it already exists. That is correct behavior, not a
-  bug, the fix is idempotent in effect but not in execution.
+  bug. The fix is idempotent in effect but not in execution.
   Restore with `tools/reset-db.sh` to run it again.
 - **Deleting a duplicate customer fails if reviews still
   point at it.** The foreign key on `reviews.customer_id`

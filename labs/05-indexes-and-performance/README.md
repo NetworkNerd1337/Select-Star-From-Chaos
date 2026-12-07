@@ -6,7 +6,7 @@ numbers.
 > **Purpose:** "add an index" is the most given and least
 > understood advice in databases. This lab makes it concrete:
 > read EXPLAIN ANALYZE, see the sequential scan, add the
-> index, and measure the difference under load; then learn
+> index, and measure the difference under load, then learn
 > the two ways an index does not help at all.
 
 | Time | Level | You need first |
@@ -47,13 +47,13 @@ Query 1 (the dashboard query with
 - `Parallel Seq Scan on order_items`: Postgres reads all
   250,005 items, because nothing tells it which ones belong
   to March.
-- `Parallel Seq Scan on orders`: and all 100,002 orders, for
+- `Parallel Seq Scan on orders`, and all 100,002 orders, for
   the same reason.
 - `Hash Join` and a sort on top.
 
 A sequential scan is not a bug. It is the right plan when
 the query genuinely needs most of the table. It is the wrong
-plan when the query needs 4,459 rows out of 100,002; which
+plan when the query needs 4,459 rows out of 100,002, which
 is what March is. The planner cannot know March is small
 until something lets it find March's rows directly. That
 something is an index.
@@ -115,7 +115,7 @@ rows to find 1 row, about 57 ms. With the index:
 CREATE INDEX idx_items_order ON order_items (order_id);
 ```
 
-the same query takes about 0.14 ms; an `Index Scan`, about
+the same query takes about 0.14 ms. An `Index Scan`, about
 400 times faster. This is the query shape indexes exist for:
 one row (or a few) out of a large table, looked up by an
 exact value. Keep this index for step 5, then drop it:
@@ -124,7 +124,7 @@ exact value. Keep this index for step 5, then drop it:
 DROP INDEX idx_items_order;
 ```
 
-### 5. Measure under load; the number that matters
+### 5. Measure under load: the number that matters
 
 A single query in isolation flatters everyone. Run the load
 test, which hammers the single-order lookup with four
@@ -145,7 +145,7 @@ About 107 times the throughput, latency from 104 ms to
 under 1 ms. The index itself is 3.9 MB. That is the whole
 trade: a few megabytes of disk and a small cost on every
 write, for a hundredfold faster read. Whether the trade is
-worth it depends on the read/write ratio; which is why
+worth it depends on the read/write ratio, which is why
 "just add an index" is advice, not a law.
 
 The script drops the index when it finishes, so the
@@ -202,7 +202,7 @@ Two cases, both worth knowing:
 - **Foreign keys do not create indexes.** `order_items.order_id`
   references `orders`, but Postgres creates no index on the
   referencing column. Joins and deletes against it scan
-  until you add one yourself; which is exactly what this lab
+  until you add one yourself, which is exactly what this lab
   does.
 - **The planner can be right to ignore your index.** If it
   sequential-scans after you create an index, it measured

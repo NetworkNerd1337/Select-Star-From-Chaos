@@ -5,7 +5,7 @@
 # Writes a timestamped custom-format dump to backups/
 # (for example, backups/chaosdb-20261203-143022.dump) using
 # pg_dump -Fc. Custom format is compressed and lets
-# pg_restore load a single table if you ever need to, the
+# pg_restore load a single table if you ever need to. The
 # capstone needs exactly that.
 #
 # The backup contains the schema AND the data, including any

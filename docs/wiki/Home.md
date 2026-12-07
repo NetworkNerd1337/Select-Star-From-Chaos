@@ -70,7 +70,7 @@ Fern & Fable Books, a fictional online bookstore: 60 customers, 40 products, 100
 | Item | State |
 | --- | --- |
 | Labs | v1 shipped. Labs 00 to 06 and the capstone, all eight |
-| Reference database | PostgreSQL 18.7 in Docker, one database, five tables; all on your laptop |
+| Reference database | PostgreSQL 18.7 in Docker, one database, five tables: all on your laptop |
 | CI | Passing on `main` |
 | Wiki | This wiki, pages live in `docs/wiki/`, published on push to `main` |
 

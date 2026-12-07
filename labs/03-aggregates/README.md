@@ -4,7 +4,7 @@ Turn 100,000 rows into ten numbers a human can act on.
 
 > **Purpose:** nobody reads 100,000 orders. Aggregation is
 > how a database earns its keep: GROUP BY, the aggregate
-> functions, and HAVING; the difference between data and an
+> functions, and HAVING: the difference between data and an
 > answer.
 
 | Time | Level | You need first |
@@ -118,7 +118,7 @@ ORDER BY revenue DESC;
 Expect Fiction on top at $2,739,821.95 and Biography at the
 bottom at $851,911.95. Fiction earns more than three times
 Biography. Note the join: the revenue lives in `order_items`
-(quantity × price), the category lives in `products`; the
+(quantity × price), the category lives in `products`. The
 aggregate needs both tables, which is why Lab 02 came first.
 
 ### 5. HAVING filters groups
@@ -156,7 +156,7 @@ ORDER BY orders DESC;
 
 This is the Lab 02 trap, finished properly: grouped by
 `customer_id`, filtered with HAVING, and the answer is a
-short list of real people with real lifetime values; not
+short list of real people with real lifetime values, not
 the doubled counts the name-grouped version produced. Compare
 the two lists side by side; the difference is the lesson.
 
