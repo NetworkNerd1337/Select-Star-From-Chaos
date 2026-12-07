@@ -137,3 +137,29 @@ jobs:
             exit 1
           fi
           echo "verify.sh correctly failed on the broken database."
+
+  compose:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v7
+
+      - name: Validate the compose file
+        run: |
+          docker compose config --quiet
+
+      - name: Start the reference database the way Lab 00 does
+        run: |
+          docker compose up -d --wait
+
+      - name: Load the schema and seed through the container
+        run: |
+          docker compose exec -T postgres psql -U chaos -d chaosdb -v ON_ERROR_STOP=1 < data/schema.sql
+          docker compose exec -T postgres psql -U chaos -d chaosdb -v ON_ERROR_STOP=1 < data/seed.sql
+          docker compose exec -T postgres psql -U chaos -d chaosdb -tA -c "SELECT count(*) FROM orders"
+
+      - name: Tear it down
+        if: always()
+        run: |
+          docker compose down -v
